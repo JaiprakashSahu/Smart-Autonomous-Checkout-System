@@ -91,7 +91,17 @@ The Scan-Pay-Exit system is a smart retail solution that enables customers to sc
 4. WHEN validating exit, THE Validation_Service SHALL verify RFID-to-product mapping integrity
 5. THE Security_Module SHALL reject any unsigned or tampered QR code payloads
 
-### 3.6 Comprehensive Audit Trail
+### 3.6 AI-Based Fraud Risk Detection
+
+*As a store owner, I want the system to analyze shopping and payment patterns to detect suspicious behavior, so that potential fraud or misuse can be identified proactively.*
+
+1. WHEN a customer session is active, THE system SHALL collect behavioral metadata (scan frequency, cart updates, payment attempts, session duration)
+2. THE system SHALL generate a fraud risk score using a trained machine learning model
+3. WHEN the fraud risk score exceeds a configurable threshold, THE system SHALL flag the session for additional validation
+4. THE fraud detection process SHALL not block normal shopping unless explicitly configured
+5. THE system SHALL log risk scores and fraud alerts for audit purposes
+
+### 3.7 Comprehensive Audit Trail
 
 *As a store manager, I want detailed logs of all system activities, so that I can audit transactions and investigate issues.*
 
@@ -101,7 +111,7 @@ The Scan-Pay-Exit system is a smart retail solution that enables customers to sc
 4. WHEN payments are processed, THE Audit_Logger SHALL log payment details, amounts, and confirmation status
 5. WHEN exit validation occurs, THE Audit_Logger SHALL log all detected products and validation results
 
-### 3.7 System Deployment and Configuration
+### 3.8 System Deployment and Configuration
 
 *As a system administrator, I want containerized deployment with environment-based configuration, so that I can deploy and manage the system reliably.*
 
@@ -111,7 +121,7 @@ The Scan-Pay-Exit system is a smart retail solution that enables customers to sc
 4. WHEN scaling the system, THE containerized services SHALL support horizontal scaling
 5. THE deployment SHALL support multiple environments (development, staging, production)
 
-### 3.8 Data Persistence and Performance
+### 3.9 Data Persistence and Performance
 
 *As a system operator, I want reliable data storage and fast response times, so that customers have a smooth shopping experience.*
 

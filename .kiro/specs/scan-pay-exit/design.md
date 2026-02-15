@@ -69,6 +69,9 @@ graph TB
     Razorpay --> Webhook
     Webhook --> Payment
     
+    Payment --> FraudDetection[Fraud Detection Service]
+    FraudDetection --> Validation
+    
     ExitGate --> ESP32
     ESP32 --> RFIDReader
     ESP32 --> API
@@ -157,6 +160,18 @@ GET  /api/v1/products/{product_id} # Product information
 - QR code signature verification and tamper detection
 - Session security enforcement and TTL management
 - RFID-to-product mapping integrity validation
+
+**Fraud Detection Service**
+
+A machine learning-based module that evaluates customer session behavior and generates a fraud risk score.
+
+- Collect behavioral features from session, cart, and payment data
+- Perform feature engineering on collected metadata
+- Run a trained ML model to compute risk_score
+- Return risk_score to Exit Validation Service
+- Log risk evaluations for audit and model improvement
+
+Technology Stack: Python, Scikit-learn or XGBoost, feature pipeline from PostgreSQL and Redis, optional model retraining batch job
 
 **Audit Logger**
 
@@ -416,6 +431,10 @@ For any system startup, configuration must be loaded from environment variables 
 **Property 10: Data Storage Consistency**
 For any data operation, product and transaction data must persist to PostgreSQL while session and cart data use Redis, maintaining consistency between cache and persistent storage
 **Validates: Requirements 8.1, 8.2, 8.5**
+
+**Property 11: Fraud Risk Evaluation Integrity**
+For any active session, the system must generate a fraud risk score based on defined behavioral features before exit validation is finalized
+**Validates: Requirements 3.6**
 
 ### Example-Based Tests
 
